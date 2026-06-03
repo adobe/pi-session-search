@@ -11,12 +11,12 @@ governing permissions and limitations under the License.
 */
 
 import type { ExtensionAPI, ExtensionContext } from "@mariozechner/pi-coding-agent";
+import { getAgentDir } from "@mariozechner/pi-coding-agent";
 import { Type } from "typebox";
 import { readdir, readFile, realpath, stat } from "node:fs/promises";
-import { homedir } from "node:os";
 import path from "node:path";
 
-const DEFAULT_ROOT = path.join(homedir(), ".pi/agent/sessions");
+const DEFAULT_ROOT = path.join(getAgentDir(), "sessions");
 const DEFAULT_MAX_BYTES = 5 * 1024 * 1024; // 5 MB per session file
 const DEFAULT_SNIPPET_BEFORE = 120;
 const DEFAULT_SNIPPET_AFTER = 240;
@@ -568,7 +568,7 @@ export default function (pi: ExtensionAPI) {
 		name: "search_sessions",
 		label: "Search prior pi sessions",
 		description:
-			"Search past pi session transcripts (~/.pi/agent/sessions) for a topic. Use when the user asks 'have we discussed X before?', 'what did we decide about Y?', or wants to find a prior session without resuming it. Read-only.",
+			"Search past pi session transcripts under the configured Pi agent sessions directory for a topic. Use when the user asks 'have we discussed X before?', 'what did we decide about Y?', or wants to find a prior session without resuming it. Read-only.",
 		promptSnippet: "Find prior pi sessions matching a query.",
 		promptGuidelines: [
 			"Use search_sessions when the user references prior conversations or asks if a topic was discussed before.",

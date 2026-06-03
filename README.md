@@ -5,8 +5,9 @@ active LLM (and you) search prior pi session transcripts on disk **without
 resuming them**.
 
 > When a topic comes up that you've discussed in a previous session, you don't
-> want to dig through `~/.pi/agent/sessions/` by hand or fully resume an old
-> session just to peek. This extension gives the model a tool to grep prior
+> want to dig through Pi's agent sessions directory (default is
+> `~/.pi/agent/sessions`) by hand or fully resume an old session just to peek.
+> This extension gives the model a tool to grep prior
 > sessions and pull a window of context, so it can say "yes, we hit this on
 > 2026-04-21 in `~/workspace/foo`" mid-conversation.
 
@@ -103,15 +104,16 @@ and `y` flags are stripped (they break match-position tracking).
 
 Environment variables:
 
-- `PI_SESSION_SEARCH_ROOT` — override the sessions directory (default
-  `~/.pi/agent/sessions`).
+- `PI_SESSION_SEARCH_ROOT` — override the sessions directory (default: the
+  `sessions` directory under Pi's configured agent directory).
 - `PI_SESSION_SEARCH_MAX_BYTES` — per-file size cap to keep search snappy
   (default 5 MB; oversized files are reported as `skippedFiles`).
 
 ## How it works
 
-pi stores every session as a JSONL file under
-`~/.pi/agent/sessions/<encoded-cwd>/<timestamp>_<uuid>.jsonl`. Each line is a
+pi stores every session as a JSONL file under the `sessions` directory in Pi's
+configured agent directory, usually as
+`<agent-dir>/sessions/<encoded-cwd>/<timestamp>_<uuid>.jsonl`. Each line is a
 JSON object — the first is a `session` header (with `id` and `cwd`), the rest
 are `message` entries (and a few other types).
 
@@ -131,7 +133,8 @@ exfiltration primitive if the active LLM is operating on untrusted input.
 
 **Trust boundary.**
 
-- The user owns `~/.pi/agent/sessions/` and trusts its contents.
+- The user owns Pi's configured agent sessions directory (default is
+  `~/.pi/agent/sessions`) and trusts its contents.
 - The configured sessions root (default: that directory) is the only
   filesystem region this tool will ever read.
 - Anything inside the root — user messages, assistant messages, tool calls,
